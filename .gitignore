@@ -1,0 +1,8 @@
+obj/
+bin/
+*.user
+*.suo
+*.pdb
+ScrollShot.Tests/bin/
+ScrollShot.Tests/obj/
+.vs/
