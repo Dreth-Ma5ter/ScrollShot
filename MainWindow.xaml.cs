@@ -57,10 +57,27 @@ namespace ScrollShot
         {
             InitializeComponent();
             _settings = CaptureSettings.Load();
+
+            string[] args = Environment.GetCommandLineArgs();
+            for (int i = 1; i < args.Length; i++)
+            {
+                if (string.Equals(args[i], "--theme", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+                {
+                    _settings.ThemeName = args[i + 1];
+                    ThemeManager.Apply(_settings.ThemeName);
+                    i++;
+                }
+            }
+
             PopulateThemes();
             ApplySettingsToUi();
             UpdateHotkeyBadges();
             _isInitializing = false;
+
+            if (args.Any(a => string.Equals(a, "--hotkeys", StringComparison.OrdinalIgnoreCase)))
+            {
+                Loaded += delegate { OnOpenHotkeysMenuClick(this, new RoutedEventArgs()); };
+            }
 
             SourceInitialized += OnSourceInitialized;
             Closed += OnWindowClosed;
